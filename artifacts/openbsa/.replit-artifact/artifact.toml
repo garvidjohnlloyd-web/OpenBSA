@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "OpenBSA"
+description = "A premium learning platform shell for Bachelor of Science in Accountancy students in the Philippines, with a roadmap, subject library, progress dashboard, resources, and settings."
+version = "1.0.0"
+id = "artifacts/openbsa"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19225
+
+[services.development]
+run = "pnpm --filter @workspace/openbsa run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/openbsa", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/openbsa/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19225"
+BASE_PATH = "/"

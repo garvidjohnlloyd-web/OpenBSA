@@ -1,0 +1,238 @@
+You are a senior full-stack software architect and UI/UX designer.
+
+I want to build a production-quality web application called OpenBSA.
+
+OpenBSA is an open-source interactive learning platform for Bachelor of Science in Accountancy (BSA) students in the Philippines.
+
+This is NOT a simple study website.
+
+It should become the roadmap.sh of Accountancy.
+
+The application will eventually contain:
+
+• Interactive roadmap
+• Complete BSA curriculum
+• Learning resources
+• Progress tracking
+• Notes
+• Flashcards
+• Quizzes
+• Study planner
+• Dashboard
+• CPA Review tracker
+
+Today, DO NOT build everything.
+
+Your task is ONLY to build Version 0.1.
+
+--------------------------------------------------
+
+TECH STACK
+
+Use:
+
+• React
+• TypeScript
+• Vite
+• TailwindCSS
+• React Router
+• shadcn/ui
+• Lucide Icons
+
+The code must be clean and modular.
+
+--------------------------------------------------
+
+PROJECT STRUCTURE
+
+Design the project so it can easily scale to hundreds of pages.
+
+Organize folders professionally.
+
+Examples:
+
+components/
+
+layouts/
+
+pages/
+
+data/
+
+hooks/
+
+lib/
+
+types/
+
+assets/
+
+--------------------------------------------------
+
+PAGES
+
+Create these pages:
+
+Home
+
+Roadmap
+
+Subjects
+
+Resources
+
+Dashboard
+
+Settings
+
+Each page should contain beautiful placeholder content.
+
+--------------------------------------------------
+
+HOME PAGE
+
+Include:
+
+Hero section
+
+Project description
+
+Start Learning button
+
+Continue Learning button
+
+Overall Progress card
+
+Recent Activity card
+
+Featured Subject card
+
+Latest Updates card
+
+--------------------------------------------------
+
+SIDEBAR
+
+Create a modern collapsible sidebar.
+
+Include icons.
+
+Responsive.
+
+Highlight active page.
+
+--------------------------------------------------
+
+SUBJECTS PAGE
+
+Display cards for these placeholder subjects only:
+
+Accounting Foundations
+
+Financial Accounting & Reporting
+
+Intermediate Accounting I
+
+Intermediate Accounting II
+
+Intermediate Accounting III
+
+Cost Accounting
+
+Management Accounting
+
+Accounting Information Systems
+
+Auditing
+
+Taxation
+
+Advanced Financial Accounting
+
+Financial Management
+
+Regulatory Framework for Business Transactions
+
+CPA Review
+
+Each card should open a placeholder detail page.
+
+--------------------------------------------------
+
+ROADMAP PAGE
+
+Create an empty roadmap canvas.
+
+Display a message:
+
+"Interactive roadmap coming in Version 0.2"
+
+--------------------------------------------------
+
+DASHBOARD
+
+Create beautiful dashboard cards using dummy data.
+
+Progress %
+
+Completed Topics
+
+Study Streak
+
+Study Hours
+
+Weekly Goal
+
+--------------------------------------------------
+
+SETTINGS
+
+Dark Mode
+
+Light Mode
+
+Export Progress
+
+Import Progress
+
+Reset Progress
+
+No functionality yet.
+
+--------------------------------------------------
+
+DESIGN
+
+The design should feel premium.
+
+Inspired by roadmap.sh, Notion and Linear.
+
+NOT a copy.
+
+Rounded cards
+
+Soft shadows
+
+Excellent spacing
+
+Professional typography
+
+Responsive
+
+Fast
+
+Minimal
+
+--------------------------------------------------
+
+IMPORTANT
+
+Do NOT build the curriculum yet.
+
+Do NOT build quizzes yet.
+
+Do NOT build resources yet.
+
+Focus on building a beautiful and scalable application shell.
+
+At the end, explain the project structure and how future versions can extend it.
