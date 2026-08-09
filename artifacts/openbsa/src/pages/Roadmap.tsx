@@ -1,6 +1,77 @@
-import { Compass, GitBranch, LockKeyhole } from 'lucide-react';
+import { ArrowUpRight, BookOpenCheck, Info } from 'lucide-react';
+import { roadmapTracks } from '@/data/roadmap';
 import PageHeader from '@/components/PageHeader';
+import TrackSection from '@/components/roadmap/TrackSection';
+import { useRoadmapProgress } from '@/hooks/use-roadmap-progress';
+import { roadmapProgress, roadmapTopicTotals } from '@/lib/roadmap-progress';
 
 export default function Roadmap() {
-  return <div><PageHeader eyebrow="The long view" title="Your roadmap" description="A visual path through the degree is on its way. For now, this quiet space marks where it will live." /><div className="openbsa-grid relative flex min-h-[500px] items-center justify-center overflow-hidden rounded-3xl border border-dashed border-border"><div className="absolute left-[16%] top-[28%] hidden h-px w-[68%] bg-gradient-to-r from-transparent via-primary/35 to-transparent md:block" /><div className="absolute left-[28%] top-[28%] hidden size-3 rounded-full border-2 border-primary bg-background md:block" /><div className="absolute left-[49%] top-[28%] hidden size-3 rounded-full border-2 border-accent bg-background md:block" /><div className="absolute right-[24%] top-[28%] hidden size-3 rounded-full border-2 border-muted-foreground/40 bg-background md:block" /><div className="relative mx-5 max-w-md rounded-2xl border border-border bg-card/95 p-8 text-center shadow-[0_15px_40px_hsl(var(--foreground)/.07)] backdrop-blur"><div className="mx-auto grid size-14 place-items-center rounded-2xl bg-secondary text-primary"><Compass size={26} strokeWidth={1.6} /></div><h2 className="mt-5 font-serif text-2xl font-semibold">Interactive roadmap coming in Version 0.2</h2><p className="mt-3 text-sm leading-6 text-muted-foreground">Your degree deserves a map. We are making one that helps you see both the next step and the distance already covered.</p><div className="mt-6 flex items-center justify-center gap-5 font-mono text-[9px] uppercase tracking-[.13em] text-muted-foreground"><span className="flex items-center gap-1.5"><GitBranch size={13} /> Degree path</span><span className="flex items-center gap-1.5"><LockKeyhole size={12} /> v0.2</span></div></div></div></div>;
+  const { completion, toggleTopic } = useRoadmapProgress();
+  const overallProgress = roadmapProgress(roadmapTracks, completion);
+  const totals = roadmapTopicTotals(roadmapTracks, completion);
+  const subjectCount = roadmapTracks.reduce((count, track) => count + track.subjects.length, 0);
+
+  return (
+    <div className="space-y-8">
+      <PageHeader
+        eyebrow="The long view"
+        title="BSA Learning Roadmap"
+        description="A customizable accounting learning roadmap designed to complement your BSA program and develop practical career-ready skills."
+      />
+
+      <section className="animate-rise animate-rise-delay-1 overflow-hidden rounded-3xl border border-border bg-card shadow-[0_16px_40px_hsl(var(--foreground)/.05)]" data-testid="card-overall-progress">
+        <div className="openbsa-grid grid gap-6 p-5 md:grid-cols-[1fr_auto] md:items-center md:p-7">
+          <div>
+            <div className="flex items-center gap-2 text-primary">
+              <BookOpenCheck size={18} />
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[.18em]">Your learning map</p>
+            </div>
+            <div className="mt-4 flex flex-wrap items-end gap-x-4 gap-y-2">
+              <p data-testid="text-overall-progress" className="font-serif text-5xl font-semibold leading-none tracking-[-.06em]">
+                {overallProgress}%
+              </p>
+              <p className="mb-1 max-w-md text-sm leading-5 text-muted-foreground">
+                {totals.completed} of {totals.total} topics completed across {subjectCount} subjects
+              </p>
+            </div>
+            <div
+              className="mt-5 h-2 max-w-2xl overflow-hidden rounded-full bg-secondary"
+              role="progressbar"
+              aria-label="Overall roadmap progress"
+              aria-valuenow={overallProgress}
+              aria-valuemin={0}
+              aria-valuemax={100}
+            >
+              <div className="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${overallProgress}%` }} />
+            </div>
+          </div>
+          <div className="flex items-center gap-2 rounded-2xl border border-border/80 bg-background/65 px-4 py-3 text-xs text-muted-foreground md:max-w-[260px]">
+            <Info size={17} className="shrink-0 text-accent-foreground" />
+            <p>This is a flexible accounting learning framework, not an official curriculum for every Philippine university.</p>
+          </div>
+        </div>
+      </section>
+
+      <div className="flex items-center justify-between gap-4 border-b border-border pb-3">
+        <div>
+          <p className="font-mono text-[10px] font-bold uppercase tracking-[.18em] text-primary">Five tracks</p>
+          <p className="mt-1 text-sm text-muted-foreground">Open a track, then work through its topic checklist at your own pace.</p>
+        </div>
+        <ArrowUpRight size={18} className="hidden text-muted-foreground sm:block" />
+      </div>
+
+      <div className="space-y-4">
+        {roadmapTracks.map((track, index) => (
+          <TrackSection
+            key={track.id}
+            track={track}
+            completion={completion}
+            onToggleTopic={toggleTopic}
+            initialOpen={index === 0}
+            accentClassName={['border-l-4 border-l-primary', 'border-l-4 border-l-accent', 'border-l-4 border-l-chart-3', 'border-l-4 border-l-chart-4', 'border-l-4 border-l-chart-5'][index]}
+          />
+        ))}
+      </div>
+    </div>
+  );
 }
